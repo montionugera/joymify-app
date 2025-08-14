@@ -1,16 +1,23 @@
-# Flutter Unity 6000 Integration
+# Joymify App - Flutter Unity 6000 Integration
 
 A working proof of concept demonstrating Unity 6000 integration within a Flutter application using the `flutter_embed_unity` package.
 
-## Project Overview
+[![Flutter](https://img.shields.io/badge/Flutter-3.24.0+-blue.svg)](https://flutter.dev/)
+[![Unity](https://img.shields.io/badge/Unity-6000.0+-black.svg)](https://unity.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+## 🎯 Project Overview
 
 This project demonstrates:
-- Unity 6000 scene embedded as a Flutter widget
-- Bi-directional communication between Flutter and Unity
-- Interactive 3D cube with color-changing functionality
-- Full platform compatibility (Android/iOS) with documented solutions
+- ✅ Unity 6000 scene embedded as a Flutter widget
+- ✅ Bi-directional communication between Flutter and Unity
+- ✅ Interactive 3D cube with color-changing functionality
+- ✅ Full platform compatibility (Android/iOS) with documented solutions
+- ✅ Cursor IDE rules for consistent development
 
-## Prerequisites
+## 🚀 Quick Start
+
+### Prerequisites
 
 - Flutter 3.22.x or later
 - Unity 6000.0
@@ -19,197 +26,172 @@ This project demonstrates:
 - iOS 13.0+ (for iOS builds)
 - Xcode 14+ (for iOS builds)
 
-## Quick Setup
+### Setup
 
-1. **Clone and setup Flutter**
+1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/flutter-unity-view-6000.git
-   cd flutter-unity-view-6000
+   git clone https://github.com/montionugera/joymify-app.git
+   cd joymify-app
+   ```
+
+2. **Install dependencies**
+   ```bash
    flutter pub get
    ```
 
-2. **iOS setup**
+3. **iOS setup** (if building for iOS)
    ```bash
    cd ios
    pod install
    cd ..
    ```
 
-## Flutter Unity Integration (Unity 6000) - Working Setup
+4. **Run the app**
+   ```bash
+   # Android
+   flutter run --device-id emulator-5554
+   
+   # iOS
+   flutter run
+   ```
 
-### ✅ Android Build - Successfully Configured
+## 🏗️ Architecture
 
-This Flutter project integrates Unity 6000 with proper Android build configuration.
-
-### Key Fixes Applied:
-
-#### 1. Java Version Compatibility
-- **Issue**: Unity 6000 requires Java 17, but Flutter defaults to Java 11
-- **Solution**: Updated both `android/app/build.gradle.kts` and `android/unityLibrary/build.gradle`
-```kotlin
-compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-}
+### Project Structure
+```
+joymify-app/
+├── lib/                    # Flutter source code
+│   └── main.dart          # App entry point
+├── android/               # Android platform code
+├── ios/                   # iOS platform code
+├── .cursor/rules/         # Cursor IDE rules
+│   ├── flutter-unity.mdc  # Unity integration rules
+│   ├── git-workflow.mdc   # Git workflow rules
+│   ├── planning.mdc       # Project planning rules
+│   └── code-quality.mdc   # Code quality standards
+└── docs/                  # Documentation
 ```
 
-#### 2. Mobile Notifications Module
-- **Issue**: Unity export included mobile notifications dependency
-- **Solution**: Added to `android/settings.gradle.kts`
-```kotlin
-include(":unityLibrary:mobilenotifications.androidlib")
-```
+### Unity Integration
+- Unity scenes embedded as Flutter widgets
+- Bi-directional message passing
+- Platform-specific configurations
+- Lifecycle management
 
-#### 3. Build Configuration
-- **Unity Library**: Properly configured with all dependencies
-- **IL2CPP Compilation**: Successfully compiles 618 items
-- **NDK Libraries**: Built for arm64-v8a architecture
+## 🔧 Development
 
-### Build Results:
-- ✅ APK builds successfully in ~207 seconds
-- ✅ Unity IL2CPP compilation completed
-- ✅ All native libraries properly linked
-
-### Usage:
+### Build Commands
 ```bash
-# Clean and build
-flutter clean
+# Android Debug
 flutter build apk --debug
 
-# Run on Android device/emulator
-flutter run --device-id emulator-5554
+# Android Release
+flutter build apk --release
+
+# iOS Debug
+flutter build ios --debug
+
+# iOS Release
+flutter build ios --release
 ```
 
-### Dependencies:
-- Unity 6000 with Android build support
-- Flutter 3.24.0+
-- Android SDK 34+
-- NDK 27.2.12479018
-- Java 17
+### Key Dependencies
+- `flutter_embed_unity: ^1.3.1`
+- `flutter_embed_unity_6000_0_android: ^1.2.1-beta.1`
+- `flutter_lints: ^5.0.0`
 
-### Files Modified:
-- `android/app/build.gradle.kts` - Java 17 compatibility
-- `android/settings.gradle.kts` - Mobile notifications module
-- `android/unityLibrary/build.gradle` - Unity library configuration
+## 📱 Platform Support
 
-### Next Steps:
-- [ ] Test Unity-Flutter communication
-- [ ] Configure iOS build (similar Java version issues expected)
-- [ ] Add production build configuration
+### ✅ Android
+- **Status**: Fully working
+- **Requirements**: Java 17, Android SDK 34, NDK 27.2.12479018
+- **Build Time**: ~207 seconds
+- **Issues Fixed**: Java version compatibility, mobile notifications module
 
-## Building for iOS
+### ⏳ iOS
+- **Status**: In progress
+- **Requirements**: Xcode 14+, iOS 13.0+
+- **Known Issues**: Similar Java version compatibility expected
 
-### Unity Player Settings (Critical)
-Before building, configure Unity Player Settings:
+### ⏳ Web
+- **Status**: Planned
+- **Requirements**: WebGL support
 
-1. **Player Settings > Rendering**
-   - ✅ Disable "Multithreaded Rendering" (prevents IL2CPP hangs)
+## 🛠️ Configuration
 
-2. **Player Settings > Publishing Settings**
-   - ✅ Disable "Run In Background" (prevents Metal GPU errors)
+### Android Configuration
+Key fixes applied for Unity 6000 compatibility:
 
-3. **Export Unity iOS build**
-   - Use IL2CPP scripting backend
-   - Target iOS 13.0+
-
-### iOS Build Process
-
-1. **Generate Flutter files**
-   ```bash
-   flutter pub get
-   cd ios && pod install && cd ..
+1. **Java Version Compatibility**
+   ```kotlin
+   compileOptions {
+       sourceCompatibility = JavaVersion.VERSION_17
+       targetCompatibility = JavaVersion.VERSION_17
+   }
    ```
 
-2. **Open in Xcode**
-   ```bash
-   open ios/Runner.xcworkspace
+2. **Mobile Notifications Module**
+   ```kotlin
+   include(":unityLibrary:mobilenotifications.androidlib")
    ```
 
-3. **Xcode Configuration**
-   - Product > Scheme > Edit Scheme
-   - Run > Diagnostics > Uncheck "Thread Performance Checker"
-   - Set deployment target to iOS 13.0+
+### Unity Configuration
+- IL2CPP compilation enabled
+- Platform-specific build settings
+- Proper asset management
 
-4. **Build and run from Xcode**
+## 🧪 Testing
 
-## Key Solutions Implemented
+### Unity-Flutter Communication
+- Test message passing between platforms
+- Verify scene loading/unloading
+- Validate widget lifecycle management
 
-### 1. Dependency Fix
-**Problem**: Wrong Unity 6000 package version
-**Solution**: Updated to `flutter_embed_unity_6000_0_android: ^1.2.1-beta.1`
+### Build Validation
+- Test on target devices
+- Validate platform-specific configurations
+- Performance profiling
 
-### 2. iOS Crash Fix
-**Problem**: IL2CPP initialization hangs with thread priority inversion
-**Solution**: 
-- Disabled Unity "Multithreaded Rendering"
-- Disabled Xcode "Thread Performance Checker"
+## 📚 Documentation
 
-### 3. Unity Wrapper Implementation
-**Problem**: Race conditions in Unity initialization
-**Solution**: Created `lib/unity_wrapper.dart` with:
-- 2-second delayed initialization
-- Proper lifecycle management
-- Global message handling
+- [Quick Start Guide](QUICK_START_GUIDE.md)
+- [Unity Setup Checklist](UNITY_SETUP_CHECKLIST.md)
+- [Unity Scene Management](UNITY_SCENE_MANAGEMENT.md)
+- [Unity Minimal Setup](UNITY_MINIMAL_SETUP.md)
+- [Script Workflow Explained](SCRIPT_WORKFLOW_EXPLAINED.md)
+- [Scene Order Test](SCENE_ORDER_TEST.md)
+- [POC Plan](POC_PLAN.md)
 
-### 4. Metal GPU Warnings
-**Problem**: kIOGPUCommandBufferCallbackErrorBackgroundExecutionNotPermitted
-**Solution**: Disabled Unity "Run In Background" setting
+## 🤝 Contributing
 
-## Project Structure
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-```
-flutter-unity-view-6000/
-├── android/
-│   └── unityLibrary/         # Unity Android export
-├── ios/
-│   └── unityLibrary/         # Unity iOS export
-├── lib/
-│   ├── main.dart             # Flutter app with Unity integration
-│   └── unity_wrapper.dart    # Custom Unity lifecycle wrapper
-├── POC_PLAN.md               # Complete troubleshooting guide
-└── QUICK_START_GUIDE.md      # Unity setup instructions
-```
+### Development Rules
+- Follow the Cursor rules in `.cursor/rules/`
+- Use trunk-based development
+- Squash and merge PRs only
+- Test on both Android and iOS
 
-## Interactive Features
+## 📄 License
 
-- **Red Button**: Changes Unity cube to red
-- **Blue Button**: Changes Unity cube to blue
-- **Green Button**: Changes Unity cube to green
-- **Reset Button**: Returns cube to original white color
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-All interactions use bi-directional Flutter ↔ Unity communication.
+## 🙏 Acknowledgments
 
-## Verified Platforms
+- [flutter_embed_unity](https://pub.dev/packages/flutter_embed_unity) package
+- Unity 6000 documentation and community
+- Flutter team for excellent cross-platform framework
 
-- ✅ **iOS**: iPhone device, iOS 13.0+, stable performance
-- ✅ **Android**: API 23+, NDK 27.2.12479018
+## 📞 Support
 
-## Development Workflow
+- **Issues**: [GitHub Issues](https://github.com/montionugera/joymify-app/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/montionugera/joymify-app/discussions)
+- **Wiki**: [Project Wiki](https://github.com/montionugera/joymify-app/wiki)
 
-### Hot Reload vs Hot Restart
+---
 
-When developing with Unity integration:
-
-- **Hot Reload (r)** - Does NOT properly refresh Unity views. The Unity view will remain in its previous state.
-- **Hot Restart (R)** - RECOMMENDED. Completely rebuilds the app and properly reinitializes Unity.
-
-Always use Hot Restart when making changes that affect Unity integration.
-
-## Troubleshooting
-
-### iOS Build Issues
-- **IL2CPP hangs**: Disable Unity Multithreaded Rendering
-- **Thread warnings**: Disable Xcode Thread Performance Checker
-- **Missing files**: Run `flutter pub get && pod install`
-
-### Android Build Issues
-- **Wrong NDK**: Ensure NDK 27.2.12479018 is installed
-- **Package conflicts**: Use exact version `^1.2.1-beta.1`
-
-See [POC_PLAN.md](./POC_PLAN.md) Phase 8 for complete troubleshooting guide.
-
-## Resources
-
-- [flutter_embed_unity package](https://pub.dev/packages/flutter_embed_unity)
-- [Unity 6000 iOS Requirements](https://docs.unity3d.com/6000.0/Documentation/Manual/ios-requirements-and-compatibility.html)
-- [Flutter Platform Integration](https://docs.flutter.dev/platform-integration)
+**Made with ❤️ using Flutter and Unity 6000**
