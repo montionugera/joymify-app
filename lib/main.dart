@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Unity POC - Hot Reload Test',
+      title: 'Joymify App - Unity Integration',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -103,7 +103,7 @@ class _UnityDemoScreenState extends State<UnityDemoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('🔥 Hot Reload Test'),
+        title: const Text('🎮 Joymify App - Unity Integration'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: Stack(
@@ -115,7 +115,16 @@ class _UnityDemoScreenState extends State<UnityDemoScreen> {
               onMessageFromUnity: _handleUnityMessage,
             )
           else
-            const Center(child: CircularProgressIndicator()),
+            const Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text('Loading Unity...'),
+                ],
+              ),
+            ),
 
           // Flutter UI Overlay
           Positioned(

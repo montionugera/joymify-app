@@ -1,0 +1,91 @@
+# Unity build artifacts and caches
+unity/**/Library/
+unity/**/Logs/
+unity/**/obj/
+unity/**/Temp/
+unity/**/Build/
+unity/**/Builds/
+unity/**/UserSettings/
+unity/**/Packages/
+
+# Flutter build artifacts
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# Android build artifacts
+android/**/build/
+android/**/.gradle/
+android/**/captures/
+android/**/local.properties
+android/**/GeneratedPluginRegistrant.java
+
+# iOS build artifacts
+ios/**/Pods/
+ios/**/DerivedData/
+ios/**/xcuserdata/
+ios/**/.generated/
+ios/**/Flutter/App.framework
+ios/**/Flutter/Flutter.framework
+ios/**/Flutter/flutter_assets/
+
+# Unity exported library (large binary files)
+android/unityLibrary/
+ios/unityLibrary/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Environment and config files
+.env*
+*.key
+*.jks
+
+# Large binary files
+*.unity3d
+*.ress
+*.resource
+*.obb
+*.bundle
+*.unityexp
+*.so
+*.a
+*.jar
+
+# Unity specific large files
+**/globalgamemanagers
+**/globalgamemanagers.assets
+**/unity default resources
+**/unity_builtin_extra
+**/global-metadata.dat
+**/mscorlib.dll-resources.dat
+
+# Test coverage and reports
+coverage/
+*.lcov
+.nyc_output/
+
+# Node modules (if any)
+node_modules/

@@ -77,6 +77,34 @@
 *.opendb
 *.VC.db
 
+# Unity Projects in unity/ folder
+unity/**/Library/
+unity/**/Logs/
+unity/**/obj/
+unity/**/Temp/
+unity/**/UserSettings/
+unity/**/*.csproj
+unity/**/*.unityproj
+unity/**/*.sln
+unity/**/*.suo
+unity/**/*.tmp
+unity/**/*.user
+unity/**/*.userprefs
+unity/**/*.pidb
+unity/**/*.booproj
+unity/**/*.svd
+unity/**/*.pdb
+unity/**/*.mdb
+unity/**/*.opendb
+unity/**/*.VC.db
+unity/**/Build/
+unity/**/Builds/
+unity/**/.vs/
+unity/**/.vscode/
+unity/**/.idea/
+unity/**/Packages/
+unity/**/ProjectSettings/ProjectVersion.txt
+
 # macOS specific
 .DS_Store
 .AppleDouble
