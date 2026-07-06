@@ -32,7 +32,11 @@ Replace hand-maintained, drifted C# with an **automated, single-source-of-truth 
 </div>
 
 <div class="callout warn">
-<strong>3 files crash the parser</strong> — <code>GameState.ts</code>, <code>Mob.ts</code>, <code>NPC.ts</code> → <code>TypeError: Cannot read properties of undefined (reading 'escapedText')</code> in <code>@colyseus/schema/lib/codegen/parser.js</code>. <code>PlayerInput.ts</code> generates nothing (plain message class, no <code>@type</code> — expected). <strong>Getting these 3 to parse is the critical-path unknown</strong> — root-caused via systematic-debugging in the implementation plan (candidate causes: a TS construct the parser trips on; fixes range from a small schema-source adjustment to preprocessing to pinning/patching the codegen). Not the class-typed <code>@type({ map: X })</code> maps alone — <code>WorldLife.battleStatuses</code> uses that and parses.
+<strong>3 files crash the parser</strong> — <code>GameState.ts</code>, <code>Mob.ts</code>, <code>NPC.ts</code> → <code>TypeError: Cannot read properties of undefined (reading 'escapedText')</code> in <code>@colyseus/schema/lib/codegen/parser.js</code>. <code>PlayerInput.ts</code> generates nothing (plain message class, no <code>@type</code> — expected).
+</div>
+
+<div class="callout danger">
+<strong>Root cause — CONFIRMED 2026-07-07 (deeper than "3 buggy files"):</strong> <code>schema-codegen</code> recursively parses the <em>entire import graph</em>. The three crashing schema classes import server <strong>runtime/logic modules</strong> (<code>Mob</code>→<code>EventBus</code>, <code>BattleManager</code>, <code>MobCombatSystem</code>, …), and <mark>those runtime files</mark> are what crash the parser — verified by running <code>schema-codegen</code> directly on each: <code>events/EventBus.ts</code>, <code>modules/BattleManager.ts</code>, <code>systems/MobCombatSystem.ts</code> all throw the same <code>escapedText</code> error, while isolated field/method/interface/inline-type constructs all parse cleanly. So the schema <em>data</em> classes are <strong>entangled with server <em>logic</em> via imports</strong>. Making codegen work requires decoupling data from logic for the codegen source — a decision with live-game blast radius, <strong>pending user choice</strong> (preprocess/isolate for codegen only [lowest risk] · lean base classes · full decouple). The plan is blocked on this decision. The <code>WorldLife.battleStatuses</code> <code>@type({ map: X })</code> map parses fine — maps are not the issue.
 </div>
 
 ## 4. Target package structure
