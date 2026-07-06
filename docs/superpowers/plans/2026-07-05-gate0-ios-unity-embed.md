@@ -1,5 +1,7 @@
 # Gate 0: iOS Unity Embed End-to-End Implementation Plan
 
+> **✅ COMPLETED 2026-07-06 — Gate 0 PASSED.** Unity 6000 embedded in Flutter ran on a physical iPad with the bridge working both directions, from a headless export. Two plan assumptions proved wrong and were corrected during execution: (1) `flutter_embed_unity 1.3.1` needs **no** manual UnityFramework "Embed & Sign" (that's a 2.0.0 requirement) — Task 3 collapsed to just setting the signing team; (2) the real work was **finishing the headless iOS exporter** (Task 2 — the FlutterEmbed batch tooling only wired Android). Follow-ups (magenta shaders / touch forwarding / demo NRE) are tracked in spec §9.1 and are not Gate 0 blockers.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Prove the Unity 6000 → Flutter iOS embed end-to-end (build on a physical device, bridge messages both directions) — the go/no-go gate for the entire Joymify platform architecture.
