@@ -82,12 +82,33 @@ Plus the official Colyseus Unity SDK dependency for the runtime. Actually consum
 
 **Duplicate `WorldObject` class:** defined in *both* `src/schemas/WorldObject.ts` and `src/schemas/Entity.ts` with identical fields. This is a latent server bug and confuses codegen (two classes, same name). The plan resolves it (pick one, delete the other, fix imports) — a small, verified server change gated by the jest suite.
 
-## 9. Testing
+## 9. Testing — unified `test_all.sh`-style runner
 
-- **Codegen smoke test:** run `schema-codegen`, assert the expected `.cs` files exist and key drift-sentinel fields are present (`GameState` has `npcs` + `zoneEffects`; `WorldLife` has `teamId` + `resistances` + `battleStatuses`; `Player` has all 18 synced fields).
-- **CI drift check** (§5): regenerate + `git diff --exit-code`.
-- **Unity import:** package imports into a Unity project and compiles (manual/CI via GameCI if available).
-- **Server:** existing jest suite gates the duplicate-`WorldObject` fix.
+Modeled on `quant/scripts/test_all.sh`: one orchestrator script runs every check, captures each exit code, prints a ✅/❌ summary, and exits non-zero if any fail. It is the **single entry point** for both local dev and CI (CI just calls the script).
+
+**`colyseus-server/scripts/test_contracts.sh`** (also exposed as npm `test:contracts`) runs, in order:
+
+| # | Check | Pass condition |
+|---|---|---|
+| 1 | **Codegen runs** | `schema-codegen` over all schemas exits 0 and writes `Runtime/*.cs` (incl. the 3 currently-crashing files once fixed) |
+| 2 | **Drift check** | regenerate into a temp dir, `git diff --exit-code` vs committed `Runtime/` → fail on any diff |
+| 3 | **Smoke assertions** | drift-sentinel fields present in output: `GameState` has `npcs`+`zoneEffects`; `WorldLife` has `teamId`+`resistances`+`battleStatuses`; `Player` has all 18 synced fields; `NPC`/`ZoneEffect`/`BattleStatus` classes exist |
+| 4 | **Schema jest suite** | existing jest passes (gates the duplicate-`WorldObject` fix) |
+| 5 | **Package manifest valid** | `package.json` parses, has `.asmdef`, no stray `.csproj`/`obj/` |
+
+```bash
+# shape (mirrors quant/scripts/test_all.sh)
+run() { echo "▶ $1"; bash "$SCRIPTS/$2"; echo $?; }
+CODEGEN=$(run "codegen"        gen_csharp.sh)
+DRIFT=$(run   "drift check"    check_drift.sh)
+SMOKE=$(run   "smoke asserts"  smoke_contracts.sh)
+JEST=$(...jest...)
+MANIFEST=$(run "package check" check_package.sh)
+# ✅/❌ summary table; exit 1 if any != 0
+```
+
+- **CI:** a GitHub Actions job calls `test_contracts.sh` → red on drift or codegen regression. (Unity import-compiles via GameCI is a *nice-to-have* follow-up, not gating.)
+- Each sub-check is its own small script (like quant's `test_api.sh`/`test_fe.sh`/`check_config_drift.py`) so failures are isolated and the runner stays a thin orchestrator.
 
 ## 10. Out of scope
 
