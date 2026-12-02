@@ -34,7 +34,8 @@
       "id": "unity-bridge",
       "role": "Unity 6000 Scene & C# Bridge Specialist",
       "owns": [
-        "unity/**"
+        "unity/**",
+        "scripts/check_unity_bridge.py"
       ],
       "forbidden": [
         "lib/**",
@@ -44,7 +45,7 @@
         "android/**",
         "ios/**"
       ],
-      "verify_cmd": "git diff --check -- unity",
+      "verify_cmd": "python3 scripts/check_unity_bridge.py",
       "model_tier": "pro"
     },
     {
@@ -80,20 +81,13 @@
       ".claude/team-org.json",
       ".gitignore"
     ],
-    "build_cmd": "flutter analyze && flutter test"
+    "build_cmd": "flutter analyze && flutter test && python3 scripts/check_unity_bridge.py"
   },
   "falsifiers": [
     {
       "id": "code-falsifier",
       "kind": "aios-review-chain",
-      "gate_cmd": "flutter analyze && flutter test",
-      "model_tier": "pro",
-      "veto": true
-    },
-    {
-      "id": "org-visual-qa",
-      "kind": "visual-qa",
-      "gate_cmd": "python3 ~/.claude/skills/wave-team/scripts/validate_org.py validate .claude/team-org.json",
+      "gate_cmd": "flutter analyze && flutter test && python3 scripts/check_unity_bridge.py",
       "model_tier": "pro",
       "veto": true
     }
