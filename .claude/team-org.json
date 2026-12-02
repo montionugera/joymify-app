@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "repo": "joymify-app",
+  "archetype": "game-3d",
+  "bypass_threshold": {
+    "max_lines": 250,
+    "max_files": 3
+  },
+  "orchestrator": {
+    "role": "chief_of_staff",
+    "edits_code": false
+  },
+  "lanes": [
+    {
+      "id": "flutter-ui",
+      "role": "Flutter Client & Tests Specialist",
+      "owns": [
+        "lib/**",
+        "test/**"
+      ],
+      "forbidden": [
+        "pubspec.yaml",
+        "analysis_options.yaml",
+        "README.md",
+        "CLAUDE.md",
+        "unity/**",
+        "android/**",
+        "ios/**"
+      ],
+      "verify_cmd": "flutter analyze && flutter test",
+      "model_tier": "standard"
+    },
+    {
+      "id": "unity-bridge",
+      "role": "Unity 6000 Scene & C# Bridge Specialist",
+      "owns": [
+        "unity/**"
+      ],
+      "forbidden": [
+        "lib/**",
+        "pubspec.yaml",
+        "README.md",
+        "CLAUDE.md",
+        "android/**",
+        "ios/**"
+      ],
+      "verify_cmd": "git diff --check -- unity",
+      "model_tier": "pro"
+    },
+    {
+      "id": "mobile-native",
+      "role": "Mobile & Desktop Platform Host Specialist",
+      "owns": [
+        "android/**",
+        "ios/**",
+        "macos/**",
+        "linux/**",
+        "web/**",
+        "windows/**"
+      ],
+      "forbidden": [
+        "lib/**",
+        "unity/**",
+        "pubspec.yaml",
+        "README.md",
+        "CLAUDE.md"
+      ],
+      "verify_cmd": "flutter analyze",
+      "model_tier": "standard"
+    }
+  ],
+  "integrator": {
+    "role": "Integrator",
+    "owns": [
+      "pubspec.yaml",
+      "analysis_options.yaml",
+      "README.md",
+      "CLAUDE.md",
+      "docs/**",
+      ".claude/team-org.json",
+      ".gitignore"
+    ],
+    "build_cmd": "flutter analyze && flutter test"
+  },
+  "falsifiers": [
+    {
+      "id": "code-falsifier",
+      "kind": "aios-review-chain",
+      "gate_cmd": "flutter analyze && flutter test",
+      "model_tier": "pro",
+      "veto": true
+    },
+    {
+      "id": "org-visual-qa",
+      "kind": "visual-qa",
+      "gate_cmd": "python3 ~/.claude/skills/wave-team/scripts/validate_org.py validate .claude/team-org.json",
+      "model_tier": "pro",
+      "veto": true
+    }
+  ],
+  "known_traps": [
+    "Flutter embeds Unity 6000 via flutter_embed_unity; keep C# bridge contracts aligned across lib/ and unity/.",
+    "Never edit local dirty branches directly; branch clean worktrees off origin/main."
+  ]
+}

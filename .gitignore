@@ -244,3 +244,6 @@ temp/
 .cursor/
 !.cursor/rules/
 !.cursor/plans/
+
+# wave-team runtime ledger (untracked)
+.claude/state/wave-ledger.json
